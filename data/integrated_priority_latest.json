@@ -1,5 +1,5 @@
 {
-  "generated_utc": "2026-12-04 03:36 UTC",
+  "generated_utc": "2026-12-05 11:14 UTC",
   "asis_date": "2026-11-21",
   "drought_window": "2026-08-08 to 2026-11-06",
   "frost_window": "2026-11-14 to 2026-11-21",
@@ -23,17 +23,17 @@
     "oni_value": 2.73,
     "oni_period": "SON 2026",
     "enso_phase": "Strong El Nino",
-    "dmi_value": 0.95,
-    "dmi_period": "Oct 2026",
+    "dmi_value": 0.77,
+    "dmi_period": "Nov 2026",
     "iod_phase": "Positive IOD",
     "source_note": "ONI: NOAA CPC (cpc.ncep.noaa.gov). DMI: NOAA CPC, ERSST.V6 (cpc.ncep.noaa.gov). Reported as national-scale context, not a per-province input.",
     "fetch_error": null
   },
   "layers": {
-    "composite_biophysical_stress_tile_url": "https://earthengine.googleapis.com/v1/projects/trekky675/maps/25395ce6cbff89a5ab7a207baf22cb05-424906c279e694571af4a6e51f204408/tiles/{z}/{x}/{y}",
-    "agricultural_priority_tile_url": "https://earthengine.googleapis.com/v1/projects/trekky675/maps/8218832fb50ac0b4b2cb257785fc031d-835902349e8d15e2ae62539275dde260/tiles/{z}/{x}/{y}",
-    "exposure_priority_tile_url": "https://earthengine.googleapis.com/v1/projects/trekky675/maps/d7600df6058b4c5538cdb347b4db4e3c-230d9c8d26acd8dd6dfa852374f588b7/tiles/{z}/{x}/{y}",
-    "cdi_tile_url": "https://earthengine.googleapis.com/v1/projects/trekky675/maps/dcf99028365eefee7173c581995b98ca-6a469eea0e1ea9ead9b9446efac8ea9d/tiles/{z}/{x}/{y}"
+    "composite_biophysical_stress_tile_url": "https://earthengine.googleapis.com/v1/projects/trekky675/maps/88f660830d377518210fba4f642fc7f8-a32b61265110dc62c5c476ae19d04f56/tiles/{z}/{x}/{y}",
+    "agricultural_priority_tile_url": "https://earthengine.googleapis.com/v1/projects/trekky675/maps/01a7c448e68e6b9e6cdf7432c67111c2-166f3fd90c2b7edee0bd050d427e9c7f/tiles/{z}/{x}/{y}",
+    "exposure_priority_tile_url": "https://earthengine.googleapis.com/v1/projects/trekky675/maps/87cd8bffa07e17314828be852642c8d5-d7b67b4b063217484acb64a9435170d4/tiles/{z}/{x}/{y}",
+    "cdi_tile_url": "https://earthengine.googleapis.com/v1/projects/trekky675/maps/dcf99028365eefee7173c581995b98ca-feba5d69714beefff112d65dfcac9a7a/tiles/{z}/{x}/{y}"
   },
   "national_summary": {
     "total_population_exposed": 9713525.0,
