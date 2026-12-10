@@ -1,6 +1,6 @@
 {
   "source": "projects/UNFAO/ASIS/VHI-D",
-  "generated_utc": "2026-12-09 03:32 UTC",
+  "generated_utc": "2026-12-10 07:29 UTC",
   "dekad_label": "2026-11-D33",
   "metadata": {
     "DEKAD_dekadAlt": 33,
@@ -9,7 +9,7 @@
     "system:time_end": 1795996800000,
     "system:time_start": 1795219200000
   },
-  "tile_url": "https://earthengine.googleapis.com/v1/projects/trekky675/maps/9492ac7b90db55e3f8656b2de6c5f696-82a3c257be0e5d04fd4a18bddd30f9ef/tiles/{z}/{x}/{y}",
+  "tile_url": "https://earthengine.googleapis.com/v1/projects/trekky675/maps/9492ac7b90db55e3f8656b2de6c5f696-0eac477813c87e1a1a799b7532cc0e79/tiles/{z}/{x}/{y}",
   "provinces": [
     {
       "province": "Western",
