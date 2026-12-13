@@ -1,124 +1,124 @@
 {
   "source": "projects/UNFAO/ASIS/VHI-D",
-  "generated_utc": "2026-12-12 09:19 UTC",
-  "dekad_label": "2026-11-D33",
+  "generated_utc": "2026-12-13 07:27 UTC",
+  "dekad_label": "2026-12-D34",
   "metadata": {
-    "DEKAD_dekadAlt": 33,
-    "DEKAD_month": 11,
+    "DEKAD_dekadAlt": 34,
+    "DEKAD_month": 12,
     "DEKAD_year": 2026,
-    "system:time_end": 1795996800000,
-    "system:time_start": 1795219200000
+    "system:time_end": 1796860800000,
+    "system:time_start": 1796083200000
   },
-  "tile_url": "https://earthengine.googleapis.com/v1/projects/trekky675/maps/9492ac7b90db55e3f8656b2de6c5f696-8138a0ecb8b013b94a3a371c6c7542ff/tiles/{z}/{x}/{y}",
+  "tile_url": "https://earthengine.googleapis.com/v1/projects/trekky675/maps/0f95bfb3846b7a921aab8f42d38c09d8-13e214d09556832b0171cac6e0e1d700/tiles/{z}/{x}/{y}",
   "provinces": [
     {
-      "province": "Western",
-      "mean": 0.3142,
+      "province": "National Capital District",
+      "mean": 0.3409,
       "interpretation": "High vegetation stress"
     },
     {
-      "province": "National Capital District",
-      "mean": 0.3425,
-      "interpretation": "High vegetation stress"
+      "province": "Western",
+      "mean": 0.3895,
+      "interpretation": "Moderate vegetation stress"
     },
     {
       "province": "Western Highlands",
-      "mean": 0.4192,
+      "mean": 0.4212,
       "interpretation": "Moderate vegetation stress"
     },
     {
       "province": "East Sepik",
-      "mean": 0.4253,
+      "mean": 0.4328,
       "interpretation": "Moderate vegetation stress"
     },
     {
       "province": "Sandaun",
-      "mean": 0.4321,
-      "interpretation": "Moderate vegetation stress"
-    },
-    {
-      "province": "Milne Bay",
-      "mean": 0.4352,
-      "interpretation": "Moderate vegetation stress"
-    },
-    {
-      "province": "New Ireland",
-      "mean": 0.443,
+      "mean": 0.4481,
       "interpretation": "Moderate vegetation stress"
     },
     {
       "province": "Manus",
-      "mean": 0.455,
+      "mean": 0.465,
+      "interpretation": "Moderate vegetation stress"
+    },
+    {
+      "province": "New Ireland",
+      "mean": 0.4709,
       "interpretation": "Moderate vegetation stress"
     },
     {
       "province": "Eastern Highlands",
-      "mean": 0.4724,
+      "mean": 0.476,
       "interpretation": "Moderate vegetation stress"
     },
     {
       "province": "Hela",
-      "mean": 0.4831,
-      "interpretation": "Moderate vegetation stress"
-    },
-    {
-      "province": "Madang",
-      "mean": 0.4849,
-      "interpretation": "Moderate vegetation stress"
-    },
-    {
-      "province": "Chimbu",
-      "mean": 0.4857,
-      "interpretation": "Moderate vegetation stress"
-    },
-    {
-      "province": "West New Britain",
-      "mean": 0.4904,
-      "interpretation": "Moderate vegetation stress"
-    },
-    {
-      "province": "Jiwaka",
-      "mean": 0.4907,
+      "mean": 0.4771,
       "interpretation": "Moderate vegetation stress"
     },
     {
       "province": "Morobe",
-      "mean": 0.497,
+      "mean": 0.4923,
       "interpretation": "Moderate vegetation stress"
     },
     {
-      "province": "Southern Highlands",
-      "mean": 0.5034,
+      "province": "Madang",
+      "mean": 0.4942,
+      "interpretation": "Moderate vegetation stress"
+    },
+    {
+      "province": "Jiwaka",
+      "mean": 0.4953,
+      "interpretation": "Moderate vegetation stress"
+    },
+    {
+      "province": "Milne Bay",
+      "mean": 0.5002,
       "interpretation": "Watch / below-normal vegetation condition"
     },
     {
-      "province": "East New Britain",
-      "mean": 0.5069,
-      "interpretation": "Watch / below-normal vegetation condition"
-    },
-    {
-      "province": "Oro",
-      "mean": 0.5076,
-      "interpretation": "Watch / below-normal vegetation condition"
-    },
-    {
-      "province": "Gulf",
-      "mean": 0.5183,
+      "province": "Chimbu",
+      "mean": 0.5026,
       "interpretation": "Watch / below-normal vegetation condition"
     },
     {
       "province": "Enga",
-      "mean": 0.5291,
+      "mean": 0.5279,
+      "interpretation": "Watch / below-normal vegetation condition"
+    },
+    {
+      "province": "Southern Highlands",
+      "mean": 0.5347,
+      "interpretation": "Watch / below-normal vegetation condition"
+    },
+    {
+      "province": "East New Britain",
+      "mean": 0.5415,
+      "interpretation": "Watch / below-normal vegetation condition"
+    },
+    {
+      "province": "Oro",
+      "mean": 0.5458,
+      "interpretation": "Watch / below-normal vegetation condition"
+    },
+    {
+      "province": "West New Britain",
+      "mean": 0.5482,
       "interpretation": "Watch / below-normal vegetation condition"
     },
     {
       "province": "Central",
-      "mean": 0.5321,
+      "mean": 0.5535,
       "interpretation": "Watch / below-normal vegetation condition"
     },
     {
       "province": "Bougainville",
-      "mean": 0.5588,
+      "mean": 0.5597,
+      "interpretation": "Watch / below-normal vegetation condition"
+    },
+    {
+      "province": "Gulf",
+      "mean": 0.5667,
       "interpretation": "Watch / below-normal vegetation condition"
     }
   ],
