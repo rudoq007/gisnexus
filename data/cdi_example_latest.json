@@ -1,205 +1,205 @@
 {
-  "reporting_month_label": "November 2026",
-  "observation_month_label": "October 2026",
-  "forecast_window_label": "November 2026-January 2027",
+  "reporting_month_label": "December 2026",
+  "observation_month_label": "November 2026",
+  "forecast_window_label": "December 2026-February 2027",
   "provinces": {
     "Bougainville": {
-      "cdi": 0.7,
+      "cdi": 0.6,
       "enso": 1.0,
       "iod": 1.0,
-      "rain": -2.388,
-      "sm": -18.49,
-      "vi": 0.484,
-      "fcast3": 1.102
+      "rain": -2.209,
+      "sm": -11.74,
+      "vi": 0.531,
+      "fcast3": 1.432
     },
     "Central": {
-      "cdi": 0.8,
+      "cdi": 0.7,
       "enso": 1.0,
       "iod": 1.0,
-      "rain": -2.133,
-      "sm": -26.38,
-      "vi": 0.406,
-      "fcast3": -0.938
+      "rain": -0.883,
+      "sm": -20.33,
+      "vi": 0.502,
+      "fcast3": 1.153
     },
     "Chimbu": {
-      "cdi": 0.65,
+      "cdi": 0.5,
       "enso": 1.0,
       "iod": 1.0,
-      "rain": -3.259,
-      "sm": -8.22,
-      "vi": 0.396,
-      "fcast3": 0.697
+      "rain": -0.578,
+      "sm": -3.72,
+      "vi": 0.438,
+      "fcast3": 2.271
     },
     "East New Britain": {
-      "cdi": 0.7,
+      "cdi": 0.5,
       "enso": 1.0,
       "iod": 1.0,
-      "rain": -3.239,
-      "sm": -27.45,
-      "vi": 0.457,
-      "fcast3": 0.833
+      "rain": -0.379,
+      "sm": -10.7,
+      "vi": 0.506,
+      "fcast3": 0.677
     },
     "East Sepik": {
-      "cdi": 0.8,
-      "enso": 1.0,
-      "iod": 1.0,
-      "rain": -4.153,
-      "sm": -17.32,
-      "vi": 0.193,
-      "fcast3": 0.978
-    },
-    "Eastern Highlands": {
-      "cdi": 0.7,
-      "enso": 1.0,
-      "iod": 1.0,
-      "rain": -3.071,
-      "sm": -21.56,
-      "vi": 0.41,
-      "fcast3": 0.361
-    },
-    "Enga": {
-      "cdi": 0.6,
-      "enso": 1.0,
-      "iod": 1.0,
-      "rain": -4.209,
-      "sm": -6.8,
-      "vi": 0.438,
-      "fcast3": 1.729
-    },
-    "Gulf": {
-      "cdi": 0.9,
-      "enso": 1.0,
-      "iod": 1.0,
-      "rain": -2.799,
-      "sm": -16.43,
-      "vi": 0.255,
-      "fcast3": -0.415
-    },
-    "Hela": {
-      "cdi": 0.6,
-      "enso": 1.0,
-      "iod": 1.0,
-      "rain": -3.427,
-      "sm": -12.98,
-      "vi": 0.429,
-      "fcast3": 2.09
-    },
-    "Jiwaka": {
       "cdi": 0.65,
       "enso": 1.0,
       "iod": 1.0,
-      "rain": -4.018,
-      "sm": -9.18,
-      "vi": 0.373,
-      "fcast3": 1.172
+      "rain": -1.641,
+      "sm": -10.63,
+      "vi": 0.355,
+      "fcast3": 1.978
+    },
+    "Eastern Highlands": {
+      "cdi": 0.6,
+      "enso": 1.0,
+      "iod": 1.0,
+      "rain": -1.215,
+      "sm": -12.01,
+      "vi": 0.434,
+      "fcast3": 2.4
+    },
+    "Enga": {
+      "cdi": 0.5,
+      "enso": 1.0,
+      "iod": 1.0,
+      "rain": -2.16,
+      "sm": -1.4,
+      "vi": 0.474,
+      "fcast3": 2.782
+    },
+    "Gulf": {
+      "cdi": 0.6,
+      "enso": 1.0,
+      "iod": 1.0,
+      "rain": -0.616,
+      "sm": -12.99,
+      "vi": 0.455,
+      "fcast3": 1.023
+    },
+    "Hela": {
+      "cdi": 0.5,
+      "enso": 1.0,
+      "iod": 1.0,
+      "rain": -1.838,
+      "sm": -3.67,
+      "vi": 0.434,
+      "fcast3": 2.13
+    },
+    "Jiwaka": {
+      "cdi": 0.5,
+      "enso": 1.0,
+      "iod": 1.0,
+      "rain": -1.645,
+      "sm": -1.76,
+      "vi": 0.43,
+      "fcast3": 1.731
     },
     "Madang": {
-      "cdi": 0.75,
-      "enso": 1.0,
-      "iod": 1.0,
-      "rain": -3.757,
-      "sm": -30.54,
-      "vi": 0.315,
-      "fcast3": 1.03
-    },
-    "Manus": {
-      "cdi": 0.85,
-      "enso": 1.0,
-      "iod": 1.0,
-      "rain": -3.352,
-      "sm": -38.31,
-      "vi": 0.311,
-      "fcast3": -0.231
-    },
-    "Milne Bay": {
-      "cdi": 0.8,
-      "enso": 1.0,
-      "iod": 1.0,
-      "rain": -1.904,
-      "sm": -30.21,
-      "vi": 0.445,
-      "fcast3": -0.984
-    },
-    "Morobe": {
-      "cdi": 0.85,
-      "enso": 1.0,
-      "iod": 1.0,
-      "rain": -2.696,
-      "sm": -16.8,
-      "vi": 0.399,
-      "fcast3": -0.521
-    },
-    "National Capital District": {
-      "cdi": 1.0,
-      "enso": 1.0,
-      "iod": 1.0,
-      "rain": -2.358,
-      "sm": -28.24,
-      "vi": 0.178,
-      "fcast3": -1.012
-    },
-    "New Ireland": {
-      "cdi": 0.75,
-      "enso": 1.0,
-      "iod": 1.0,
-      "rain": -2.821,
-      "sm": -33.79,
-      "vi": 0.387,
-      "fcast3": 0.749
-    },
-    "Oro": {
-      "cdi": 0.8,
-      "enso": 1.0,
-      "iod": 1.0,
-      "rain": -1.981,
-      "sm": -19.69,
-      "vi": 0.421,
-      "fcast3": -0.601
-    },
-    "Sandaun": {
       "cdi": 0.7,
       "enso": 1.0,
       "iod": 1.0,
-      "rain": -3.76,
-      "sm": -12.27,
-      "vi": 0.284,
-      "fcast3": 1.232
+      "rain": -1.598,
+      "sm": -21.29,
+      "vi": 0.434,
+      "fcast3": 1.868
     },
-    "Southern Highlands": {
+    "Manus": {
       "cdi": 0.8,
       "enso": 1.0,
       "iod": 1.0,
-      "rain": -3.034,
-      "sm": -15.94,
-      "vi": 0.429,
-      "fcast3": -0.348
+      "rain": -0.538,
+      "sm": -25.85,
+      "vi": 0.454,
+      "fcast3": -0.749
+    },
+    "Milne Bay": {
+      "cdi": 0.7,
+      "enso": 1.0,
+      "iod": 1.0,
+      "rain": -1.602,
+      "sm": -26.48,
+      "vi": 0.449,
+      "fcast3": 1.558
+    },
+    "Morobe": {
+      "cdi": 0.6,
+      "enso": 1.0,
+      "iod": 1.0,
+      "rain": -1.907,
+      "sm": -11.07,
+      "vi": 0.462,
+      "fcast3": 2.671
+    },
+    "National Capital District": {
+      "cdi": 0.75,
+      "enso": 1.0,
+      "iod": 1.0,
+      "rain": -2.476,
+      "sm": -34.28,
+      "vi": 0.315,
+      "fcast3": 0.378
+    },
+    "New Ireland": {
+      "cdi": 0.5,
+      "enso": 1.0,
+      "iod": 1.0,
+      "rain": 0.908,
+      "sm": -21.7,
+      "vi": 0.436,
+      "fcast3": 0.152
+    },
+    "Oro": {
+      "cdi": 0.6,
+      "enso": 1.0,
+      "iod": 1.0,
+      "rain": -1.326,
+      "sm": -13.6,
+      "vi": 0.499,
+      "fcast3": 2.119
+    },
+    "Sandaun": {
+      "cdi": 0.6,
+      "enso": 1.0,
+      "iod": 1.0,
+      "rain": -1.404,
+      "sm": -7.4,
+      "vi": 0.453,
+      "fcast3": 2.095
+    },
+    "Southern Highlands": {
+      "cdi": 0.6,
+      "enso": 1.0,
+      "iod": 1.0,
+      "rain": -0.758,
+      "sm": -9.04,
+      "vi": 0.434,
+      "fcast3": 0.624
     },
     "West New Britain": {
       "cdi": 0.7,
       "enso": 1.0,
       "iod": 1.0,
-      "rain": -2.891,
-      "sm": -33.69,
-      "vi": 0.411,
-      "fcast3": 0.31
+      "rain": -1.56,
+      "sm": -19.59,
+      "vi": 0.454,
+      "fcast3": 0.727
     },
     "Western": {
-      "cdi": 0.85,
+      "cdi": 0.75,
       "enso": 1.0,
       "iod": 1.0,
-      "rain": -2.252,
-      "sm": -23.57,
-      "vi": 0.306,
-      "fcast3": -0.472
+      "rain": -0.804,
+      "sm": -20.1,
+      "vi": 0.347,
+      "fcast3": 0.599
     },
     "Western Highlands": {
-      "cdi": 0.65,
+      "cdi": 0.5,
       "enso": 1.0,
       "iod": 1.0,
-      "rain": -4.04,
-      "sm": -5.07,
-      "vi": 0.373,
-      "fcast3": 1.153
+      "rain": -1.698,
+      "sm": -0.86,
+      "vi": 0.43,
+      "fcast3": 1.831
     }
   }
 }
