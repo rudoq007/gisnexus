@@ -1,5 +1,5 @@
 {
-  "generated_utc": "2026-12-18 08:51 UTC",
+  "generated_utc": "2026-12-19 08:39 UTC",
   "asis_date": "2026-12-01",
   "drought_window": "2026-08-18 to 2026-11-16",
   "frost_window": "2026-11-24 to 2026-12-01",
@@ -30,9 +30,10 @@
     "fetch_error": null
   },
   "layers": {
-    "composite_biophysical_stress_tile_url": "https://earthengine.googleapis.com/v1/projects/trekky675/maps/651e446272203b2bdd079ad14088022e-bdeb33d95d058c5b86c78a9e85a01a01/tiles/{z}/{x}/{y}",
-    "agricultural_priority_tile_url": "https://earthengine.googleapis.com/v1/projects/trekky675/maps/5bc0bac6f611c07065618d8b9d53402f-7edd7365b29d9a748c27c6aa206ddc46/tiles/{z}/{x}/{y}",
-    "exposure_priority_tile_url": "https://earthengine.googleapis.com/v1/projects/trekky675/maps/b5a9d765aae9d57a6ad44da40064661c-1939c79cb5faab3553d0889659c8b958/tiles/{z}/{x}/{y}"
+    "composite_biophysical_stress_tile_url": "https://earthengine.googleapis.com/v1/projects/trekky675/maps/a939db71038d5d1ac6e38065d100262e-7c333b6abed74a26bccecbcf1b7e7900/tiles/{z}/{x}/{y}",
+    "agricultural_priority_tile_url": "https://earthengine.googleapis.com/v1/projects/trekky675/maps/e2dc051708be6ac49a8bf263e41bef00-6abcc080fcfe966f3e39e29980f44342/tiles/{z}/{x}/{y}",
+    "exposure_priority_tile_url": "https://earthengine.googleapis.com/v1/projects/trekky675/maps/fb3e0d537f12f06bff8d5c63c309d111-dd69406fe240eb4d73506fabe14307e3/tiles/{z}/{x}/{y}",
+    "cdi_tile_url": "https://earthengine.googleapis.com/v1/projects/trekky675/maps/a5474e52d4312d7464cd58e7454d036d-44da5ce9a7e3fbb1f6e3ebf5240bb6ef/tiles/{z}/{x}/{y}"
   },
   "national_summary": {
     "total_population_exposed": 9217322.0,
@@ -466,5 +467,6 @@
       "cropland_high_ha": 0.0,
       "cropland_stressed_ha": 0.0
     }
-  ]
+  ],
+  "cdi_pixel_observation_month": "2026-11"
 }

@@ -1,6 +1,6 @@
 {
-  "generated_utc": "2026-12-18 08:51 UTC",
-  "cdi_pixel_observation_month": null,
+  "generated_utc": "2026-12-19 08:39 UTC",
+  "cdi_pixel_observation_month": "2026-11",
   "source": {
     "census_units": "PNG NSO 2024 Census Unit population estimates (pipeline/CU_reference_imputed.gpkg; imputed coordinates used where original point coordinates were missing)",
     "cdi_raster": "data/cdi_pixel_latest.tif"
@@ -12,10 +12,10 @@
     "census_units": 30708,
     "census_units_no_coverage": 3980,
     "population_by_phase": {
-      "Response threshold": 929301,
-      "Anticipatory Action": 11133867,
-      "Readiness": 586080,
-      "Monitoring": 0,
+      "Response threshold": 15896,
+      "Anticipatory Action": 7452303,
+      "Readiness": 5069861,
+      "Monitoring": 111188,
       "No data": 1968458
     }
   },
@@ -26,10 +26,10 @@
       "census_units": 1340,
       "census_units_no_coverage": 140,
       "population_by_phase": {
-        "Response threshold": 129,
-        "Anticipatory Action": 406865,
-        "Readiness": 2538,
-        "Monitoring": 0,
+        "Response threshold": 0,
+        "Anticipatory Action": 268363,
+        "Readiness": 140606,
+        "Monitoring": 563,
         "No data": 48275
       }
     },
@@ -39,9 +39,9 @@
       "census_units": 1235,
       "census_units_no_coverage": 173,
       "population_by_phase": {
-        "Response threshold": 133907,
-        "Anticipatory Action": 312965,
-        "Readiness": 0,
+        "Response threshold": 0,
+        "Anticipatory Action": 367363,
+        "Readiness": 79509,
         "Monitoring": 0,
         "No data": 79970
       }
@@ -52,9 +52,9 @@
       "census_units": 1792,
       "census_units_no_coverage": 176,
       "population_by_phase": {
-        "Response threshold": 3623,
-        "Anticipatory Action": 709836,
-        "Readiness": 2173,
+        "Response threshold": 0,
+        "Anticipatory Action": 331444,
+        "Readiness": 384188,
         "Monitoring": 0,
         "No data": 74344
       }
@@ -65,10 +65,10 @@
       "census_units": 1001,
       "census_units_no_coverage": 238,
       "population_by_phase": {
-        "Response threshold": 582,
-        "Anticipatory Action": 441953,
-        "Readiness": 0,
-        "Monitoring": 0,
+        "Response threshold": 0,
+        "Anticipatory Action": 210174,
+        "Readiness": 131257,
+        "Monitoring": 101104,
         "No data": 179369
       }
     },
@@ -79,8 +79,8 @@
       "census_units_no_coverage": 189,
       "population_by_phase": {
         "Response threshold": 0,
-        "Anticipatory Action": 712659,
-        "Readiness": 8295,
+        "Anticipatory Action": 340546,
+        "Readiness": 380408,
         "Monitoring": 0,
         "No data": 86762
       }
@@ -91,10 +91,10 @@
       "census_units": 3061,
       "census_units_no_coverage": 343,
       "population_by_phase": {
-        "Response threshold": 6610,
-        "Anticipatory Action": 840876,
-        "Readiness": 581,
-        "Monitoring": 0,
+        "Response threshold": 0,
+        "Anticipatory Action": 520041,
+        "Readiness": 326717,
+        "Monitoring": 1309,
         "No data": 123603
       }
     },
@@ -104,9 +104,9 @@
       "census_units": 1043,
       "census_units_no_coverage": 85,
       "population_by_phase": {
-        "Response threshold": 282,
-        "Anticipatory Action": 345524,
-        "Readiness": 263815,
+        "Response threshold": 0,
+        "Anticipatory Action": 152785,
+        "Readiness": 456836,
         "Monitoring": 0,
         "No data": 44131
       }
@@ -117,9 +117,9 @@
       "census_units": 582,
       "census_units_no_coverage": 76,
       "population_by_phase": {
-        "Response threshold": 28777,
-        "Anticipatory Action": 194805,
-        "Readiness": 0,
+        "Response threshold": 0,
+        "Anticipatory Action": 116561,
+        "Readiness": 107021,
         "Monitoring": 0,
         "No data": 47584
       }
@@ -130,9 +130,9 @@
       "census_units": 1959,
       "census_units_no_coverage": 432,
       "population_by_phase": {
-        "Response threshold": 6567,
-        "Anticipatory Action": 452939,
-        "Readiness": 54175,
+        "Response threshold": 0,
+        "Anticipatory Action": 256239,
+        "Readiness": 257442,
         "Monitoring": 0,
         "No data": 148373
       }
@@ -143,9 +143,9 @@
       "census_units": 1139,
       "census_units_no_coverage": 120,
       "population_by_phase": {
-        "Response threshold": 3482,
-        "Anticipatory Action": 447928,
-        "Readiness": 26707,
+        "Response threshold": 0,
+        "Anticipatory Action": 169136,
+        "Readiness": 308981,
         "Monitoring": 0,
         "No data": 52056
       }
@@ -156,10 +156,10 @@
       "census_units": 1785,
       "census_units_no_coverage": 112,
       "population_by_phase": {
-        "Response threshold": 996,
-        "Anticipatory Action": 777453,
-        "Readiness": 13731,
-        "Monitoring": 0,
+        "Response threshold": 0,
+        "Anticipatory Action": 633587,
+        "Readiness": 157755,
+        "Monitoring": 838,
         "No data": 50505
       }
     },
@@ -169,9 +169,9 @@
       "census_units": 243,
       "census_units_no_coverage": 58,
       "population_by_phase": {
-        "Response threshold": 27820,
-        "Anticipatory Action": 59117,
-        "Readiness": 0,
+        "Response threshold": 15896,
+        "Anticipatory Action": 55921,
+        "Readiness": 15120,
         "Monitoring": 0,
         "No data": 25561
       }
@@ -182,9 +182,9 @@
       "census_units": 1327,
       "census_units_no_coverage": 269,
       "population_by_phase": {
-        "Response threshold": 157039,
-        "Anticipatory Action": 302784,
-        "Readiness": 0,
+        "Response threshold": 0,
+        "Anticipatory Action": 410990,
+        "Readiness": 48833,
         "Monitoring": 0,
         "No data": 112399
       }
@@ -195,9 +195,9 @@
       "census_units": 2811,
       "census_units_no_coverage": 331,
       "population_by_phase": {
-        "Response threshold": 174105,
-        "Anticipatory Action": 1030042,
-        "Readiness": 3356,
+        "Response threshold": 0,
+        "Anticipatory Action": 778874,
+        "Readiness": 428629,
         "Monitoring": 0,
         "No data": 183322
       }
@@ -208,9 +208,9 @@
       "census_units": 723,
       "census_units_no_coverage": 163,
       "population_by_phase": {
-        "Response threshold": 226682,
-        "Anticipatory Action": 1075046,
-        "Readiness": 0,
+        "Response threshold": 0,
+        "Anticipatory Action": 1030410,
+        "Readiness": 271318,
         "Monitoring": 0,
         "No data": 227366
       }
@@ -222,9 +222,9 @@
       "census_units_no_coverage": 162,
       "population_by_phase": {
         "Response threshold": 0,
-        "Anticipatory Action": 314050,
-        "Readiness": 0,
-        "Monitoring": 0,
+        "Anticipatory Action": 158258,
+        "Readiness": 150854,
+        "Monitoring": 4938,
         "No data": 76782
       }
     },
@@ -234,9 +234,9 @@
       "census_units": 991,
       "census_units_no_coverage": 94,
       "population_by_phase": {
-        "Response threshold": 16775,
-        "Anticipatory Action": 272220,
-        "Readiness": 624,
+        "Response threshold": 0,
+        "Anticipatory Action": 142666,
+        "Readiness": 146953,
         "Monitoring": 0,
         "No data": 31810
       }
@@ -247,10 +247,10 @@
       "census_units": 1238,
       "census_units_no_coverage": 155,
       "population_by_phase": {
-        "Response threshold": 1876,
-        "Anticipatory Action": 454776,
-        "Readiness": 19947,
-        "Monitoring": 0,
+        "Response threshold": 0,
+        "Anticipatory Action": 269175,
+        "Readiness": 206385,
+        "Monitoring": 1039,
         "No data": 74293
       }
     },
@@ -260,9 +260,9 @@
       "census_units": 2982,
       "census_units_no_coverage": 414,
       "population_by_phase": {
-        "Response threshold": 18942,
-        "Anticipatory Action": 953459,
-        "Readiness": 8466,
+        "Response threshold": 0,
+        "Anticipatory Action": 383047,
+        "Readiness": 597820,
         "Monitoring": 0,
         "No data": 166982
       }
@@ -273,10 +273,10 @@
       "census_units": 746,
       "census_units_no_coverage": 78,
       "population_by_phase": {
-        "Response threshold": 585,
-        "Anticipatory Action": 366530,
-        "Readiness": 0,
-        "Monitoring": 0,
+        "Response threshold": 0,
+        "Anticipatory Action": 296605,
+        "Readiness": 69947,
+        "Monitoring": 563,
         "No data": 47737
       }
     },
@@ -286,10 +286,10 @@
       "census_units": 916,
       "census_units_no_coverage": 69,
       "population_by_phase": {
-        "Response threshold": 116336,
-        "Anticipatory Action": 205113,
-        "Readiness": 213,
-        "Monitoring": 0,
+        "Response threshold": 0,
+        "Anticipatory Action": 234150,
+        "Readiness": 86678,
+        "Monitoring": 834,
         "No data": 31037
       }
     },
@@ -299,9 +299,9 @@
       "census_units": 1347,
       "census_units_no_coverage": 103,
       "population_by_phase": {
-        "Response threshold": 4186,
-        "Anticipatory Action": 456927,
-        "Readiness": 181459,
+        "Response threshold": 0,
+        "Anticipatory Action": 325968,
+        "Readiness": 316604,
         "Monitoring": 0,
         "No data": 56197
       }
