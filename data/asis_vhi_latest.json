@@ -1,6 +1,6 @@
 {
   "source": "projects/UNFAO/ASIS/VHI-D",
-  "generated_utc": "2026-12-18 21:48 UTC",
+  "generated_utc": "2026-12-19 21:06 UTC",
   "dekad_label": "2026-12-D34",
   "metadata": {
     "DEKAD_dekadAlt": 34,
@@ -9,7 +9,7 @@
     "system:time_end": 1796860800000,
     "system:time_start": 1796083200000
   },
-  "tile_url": "https://earthengine.googleapis.com/v1/projects/trekky675/maps/b237037e467e9495f29bf26f30c12095-46099e3c55bdd8fc45e0cef85dc58cc8/tiles/{z}/{x}/{y}",
+  "tile_url": "https://earthengine.googleapis.com/v1/projects/trekky675/maps/b237037e467e9495f29bf26f30c12095-f83b71d8d5d777b7d0d198bef4403ec4/tiles/{z}/{x}/{y}",
   "provinces": [
     {
       "province": "National Capital District",
