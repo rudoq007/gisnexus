@@ -102,10 +102,47 @@
   }
   function buildHeader(data) {
     var ex = data.example, f = data.fire;
-    return '<div class="rpt-head">' + lockup() + '</div><span class="eyebrow">ADAPt briefing</span><h2>Drought and fire in Papua New Guinea: ' + esc(ex.reporting_month_label || '') + '</h2>' +
-      '<p class="small">Drought: CDI ' + esc(ex.reporting_month_label || '--') + ' report (' + esc(ex.observation_month_label || '--') + ' observations; forecast window ' + esc(ex.forecast_window_label || '--') + ')' +
+    return '<div class="rpt-hero">' + lockup() + '<h1>Drought and fire in Papua New Guinea: ' + esc(ex.reporting_month_label || '') + '</h1>' +
+      '<p>CDI ' + esc(ex.reporting_month_label || '--') + ' report (' + esc(ex.observation_month_label || '--') + ' observations; forecast window ' + esc(ex.forecast_window_label || '--') + ')' +
       (f ? ' · Fire: PNG Fire Watch, ' + esc(f.season.label) + ' (updated ' + esc(f.season.updated) + ')' : '') +
-      ' · Generated ' + esc(new Date().toISOString().slice(0, 16).replace('T', ' ')) + ' UTC from ' + esc(BASE_URL) + '</p>';
+      '. Generated ' + esc(new Date().toISOString().slice(0, 16).replace('T', ' ')) + ' UTC from ' + esc(BASE_URL) + '</p></div>';
+  }
+  function kpi(num, label) { return '<div class="rpt-kpi"><div class="num">' + num + '</div><small>' + label + '</small></div>'; }
+  function buildGlance(data, rows) {
+    var nat = rows.reduce(function (a, r) { return a + r.cdi; }, 0) / rows.length;
+    var ns = national(data), prev = ns.length > 1 ? ns[ns.length - 2] : null;
+    var nResp = rows.filter(function (r) { return phase(r.cdi).label === 'Response'; }).length;
+    var withPrev = rows.filter(function (r) { return r.prev != null; });
+    var pResp = withPrev.filter(function (r) { return phase(r.prev).label === 'Response'; }).length;
+    var better = withPrev.filter(function (r) { return r.cdi < r.prev - 1e-9; }).length;
+    var worse = withPrev.filter(function (r) { return r.cdi > r.prev + 1e-9; }).length;
+    var f = data.fire, n = f && f.national;
+    var s = '<span class="eyebrow">At a glance</span><div class="rpt-kpis">' +
+      kpi(f2(nat), 'National CDI' + (prev != null ? ', ' + (nat < prev ? 'down' : nat > prev ? 'up' : 'unchanged') + ' from ' + f2(prev) + ' last month' : '')) +
+      kpi(String(nResp), 'Provinces at Response' + (withPrev.length ? ' (' + pResp + ' last month)' : '')) +
+      (withPrev.length ? kpi(better + ' of ' + rows.length, 'Provinces improved; ' + (worse ? worse + ' worsened' : 'none worsened')) : kpi(String(rows.length), 'Provinces reported')) +
+      (n ? kpi(fi(fv(n.now)), 'Fire alerts this season, ' + fx(fv(n.ratio)) + ' the 2012–2025 average') : kpi('--', 'Fire data not available')) + '</div>';
+    return s;
+  }
+  function buildChange(data, rows) {
+    var wp = rows.filter(function (r) { return r.prev != null; });
+    if (!wp.length) return '';
+    var L = ['Response', 'Anticipatory Action', 'Readiness', 'Monitoring'], range = { 'Response': '0.80 and above', 'Anticipatory Action': '0.60 to 0.79', 'Readiness': '0.40 to 0.59', 'Monitoring': 'below 0.40' };
+    var cnt = function (k, l) { return wp.filter(function (r) { return phase(r[k]).label === l; }).length; };
+    var s = '<span class="eyebrow">CDI</span><h3 style="margin-top:4px">What changed since last month</h3><table><thead><tr><th>Phase</th><th class="r">Last month</th><th class="r">This report</th></tr></thead><tbody>' +
+      L.filter(function (l) { return cnt('prev', l) || cnt('cdi', l); }).map(function (l) { return '<tr><td>' + pillLabel(l) + ' ' + range[l] + '</td><td class="r">' + cnt('prev', l) + '</td><td class="r">' + cnt('cdi', l) + '</td></tr>'; }).join('') + '</tbody></table><ul>';
+    var rank = { 'Response': 3, 'Anticipatory Action': 2, 'Readiness': 1, 'Monitoring': 0 }, groups = {};
+    wp.forEach(function (r) { var a = phase(r.prev).label, b = phase(r.cdi).label; if (a !== b) (groups[a + '|' + b] = groups[a + '|' + b] || []).push(r.name); });
+    Object.keys(groups).sort().forEach(function (k) {
+      var ab = k.split('|'), up = rank[ab[1]] > rank[ab[0]];
+      s += '<li><b>' + groups[k].length + (groups[k].length === 1 ? ' province' : ' provinces') + ' moved from ' + ab[0] + ' ' + (up ? 'up to ' : 'to ') + ab[1] + ':</b> ' + groups[k].map(esc).join(', ') + '.</li>';
+    });
+    var mv = wp.slice().sort(function (a, b) { return (a.cdi - a.prev) - (b.cdi - b.prev); });
+    var big = mv.filter(function (r) { return Math.abs(r.cdi - r.prev) > 1e-9; }).slice(0, 4);
+    if (big.length && big[0].cdi < big[0].prev) s += '<li><b>Largest falls:</b> ' + big.filter(function (r) { return r.cdi < r.prev; }).map(function (r) { return esc(r.name) + ' (' + f2(r.prev) + ' to ' + f2(r.cdi) + ')'; }).join(', ') + '.</li>';
+    var rises = mv.slice().reverse().filter(function (r) { return r.cdi > r.prev + 1e-9; }).slice(0, 4);
+    if (rises.length) s += '<li><b>Largest rises:</b> ' + rises.map(function (r) { return esc(r.name) + ' (' + f2(r.prev) + ' to ' + f2(r.cdi) + ')'; }).join(', ') + '.</li>';
+    return s + '</ul>';
   }
   function buildFooter() {
     return '<div class="rpt-foot"><span>' + CREDIT + '</span><span>ADAPt briefing · png-elnino.org</span></div>';
@@ -115,7 +152,7 @@
     var ns = national(data), prev = ns.length > 1 ? ns[ns.length - 2] : null;
     var c = function (l) { return rows.filter(function (r) { return phase(r.cdi).label === l; }).length; };
     var adm = data.admin, s = '';
-    s += '<h3>Summary</h3><h4>Drought (CDI)</h4><ul>';
+    s += '<span class="eyebrow">Summary</span><h3 style="margin-top:4px">Drought (CDI)</h3><ul>';
     s += '<li>National average CDI <b>' + f2(nat) + '</b> ' + pill(nat) + (prev != null ? ' (last month ' + f2(prev) + ')' : '') + '.</li>';
     s += '<li><b>' + c('Response') + '</b> of ' + rows.length + ' provinces at the Response threshold, <b>' + c('Anticipatory Action') + '</b> in Anticipatory Action, <b>' + c('Readiness') + '</b> in Readiness.</li>';
     if (adm) {
@@ -129,7 +166,7 @@
     var f = data.fire;
     if (f) {
       var n = f.national, tp = f.provinces.slice().sort(function (a, b) { return fv(b.now) - fv(a.now); }).slice(0, 3);
-      s += '<h4>Fire (' + esc(f.season.label) + ')</h4><ul>';
+      s += '<span class="eyebrow">Fires</span><h3 style="margin-top:4px">Season ' + esc(f.season.label) + '</h3><ul>';
       s += '<li><b>' + fi(fv(n.now)) + '</b> satellite fire alerts: <b>' + fx(fv(n.ratio)) + '</b> the 2012–2025 average for the same weeks.</li>';
       s += '<li>' + (fv(n.rank) === 1 ? 'The <b>highest</b> season' : 'Ranked <b>' + fv(n.rank) + '</b>') + ' since 2012, compared with ' + fi(fv(n.years['2015'])) + ' alerts in the 2015 El Niño season.</li>';
       s += '<li>Most alerts: ' + tp.map(function (p) { return esc(fname(p.name)) + ' (' + fi(fv(p.now)) + ')'; }).join(', ') + '.</li>';
@@ -233,7 +270,7 @@
   }
   function buildReportHtml(data) {
     var rows = provinces(data);
-    return '<div id="reportBody">' + buildHeader(data) + buildSummary(data, rows) + HR + '<span class="eyebrow">Part 1</span><h3 style="margin-top:4px">Drought (CDI)</h3>' + buildProvinces(data, rows) + HR + buildSubnational(data) + HR +
+    return '<div id="reportBody">' + buildHeader(data) + buildGlance(data, rows) + buildChange(data, rows) + HR + buildSummary(data, rows) + HR + '<span class="eyebrow">Part 1</span><h3 style="margin-top:4px">Drought (CDI)</h3>' + buildProvinces(data, rows) + HR + buildSubnational(data) + HR +
       buildPeople(data) + HR + buildDrivers(data, rows) + buildTrend(data) + HR + buildFire(data) + HR + buildGuidance() + HR + buildLinks() + HR + buildCaveats() + buildFooter() + '</div>';
   }
 
@@ -285,7 +322,7 @@
       'body{font-family:Inter,system-ui,sans-serif;font-feature-settings:"cv11","ss01","tnum";background:#F4F2ED;color:#14181E;margin:0;padding:24px;line-height:1.55;font-size:15px}' +
       '.card{background:#fff;border:1px solid #E4E0D6;border-radius:22px;padding:26px;max-width:1100px;margin:0 auto}' +
       'h2,h3,h4{font-family:Fraunces,Georgia,serif;font-weight:500;letter-spacing:-.02em;margin:22px 0 8px}h2{margin-top:6px;font-size:30px;line-height:1.15}h3{font-size:21px}h4{font-size:17px}' +
-      'table{border-collapse:collapse;width:100%;margin:10px 0}tr{break-inside:avoid}' +
+      'table{border-collapse:collapse;width:100%;margin:10px 0}tr{break-inside:avoid}.eyebrow,h2,h3,h4{break-after:avoid}' +
       'th,td{border-bottom:1px solid #E4E0D6;padding:6px 8px;text-align:left;font-size:13px}th{font-size:11px;text-transform:uppercase;letter-spacing:.1em;color:#6B717B;font-weight:600}' +
       '.pill{display:inline-block;border-radius:999px;padding:3px 10px;font-size:12px;font-weight:600;white-space:nowrap}' +
       '.NoData{background:#E4E0D6;color:#39404A}' +
@@ -296,7 +333,14 @@
       '.metric{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:10px 0}' +
       '.embed-actions{display:flex;flex-wrap:wrap;gap:8px}' +
       'a{color:#1D4E89}a.btn{display:inline-block;border:1px solid #E4E0D6;border-radius:999px;padding:8px 12px;text-decoration:none;color:#14181E;font-weight:600;font-size:13px}' +
-      '.rpt-head{margin-bottom:14px}.rpt-lockup{display:flex;align-items:center;gap:10px;white-space:nowrap}' +
+      '.rpt-hero{background:linear-gradient(135deg,#0F2A4A,#1D4E89);color:#fff;border-radius:22px;padding:22px 26px 24px;margin:0 0 18px}' +
+      '.rpt-hero .rpt-lockup b{color:#fff}.rpt-hero .rpt-lockup span{color:#C8D6EA;border-color:rgba(255,255,255,.3)}' +
+      '.rpt-hero h1{font-family:Fraunces,Georgia,serif;font-weight:500;letter-spacing:-.02em;font-size:34px;line-height:1.12;margin:26px 0 8px;color:#fff}' +
+      '.rpt-hero p{margin:0;color:#DCE6F4;font-size:13px}' +
+      '.rpt-kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:8px 0 14px}' +
+      '.rpt-kpi{background:#fff;border:1px solid #E4E0D6;border-radius:16px;padding:14px 16px}.rpt-kpi .num{font-family:Fraunces,Georgia,serif;font-weight:500;font-size:30px;line-height:1.1;color:#1D4E89}.rpt-kpi small{display:block;color:#6B717B;font-size:12px;line-height:1.35;margin-top:4px}' +
+      'td.r,th.r{text-align:right}' +
+      '.rpt-lockup{display:flex;align-items:center;gap:10px;white-space:nowrap}' +
       '.rpt-lockup img{width:30px;height:20px;border-radius:3px;box-shadow:0 0 0 1px rgba(0,0,0,.12)}' +
       '.rpt-lockup b{font-family:Fraunces,Georgia,serif;font-weight:600;font-size:22px;letter-spacing:-.015em}' +
       '.rpt-lockup span{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.14em;color:#6B717B;border-left:1px solid #E4E0D6;padding-left:10px}' +

@@ -358,19 +358,32 @@ details.tech[open]{padding-bottom:16px}
 .dl-mini span{margin-left:auto;font-size:10px;letter-spacing:.08em;color:var(--ember);font-weight:700}
 @media(max-width:1000px){.dl-grid{grid-template-columns:1fr}}
 
-/* ---------- Report tab: ADAPt Brand Standard v1.0 (lockup, credit line, A4 print) ---------- */
-.rpt-head{margin-bottom:14px}
+/* ---------- Report tab: ADAPt Brand Standard v1.0 (matches the ADAPt update PDF) ---------- */
 .rpt-lockup{display:flex;align-items:center;gap:10px;white-space:nowrap}
 .rpt-lockup img{width:30px;height:20px;border-radius:3px;box-shadow:0 0 0 1px rgba(0,0,0,.12)}
 .rpt-lockup b{font-family:'Fraunces',Georgia,serif;font-weight:600;font-size:22px;letter-spacing:-.015em}
 .rpt-lockup span{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.14em;color:var(--muted);border-left:1px solid var(--line);padding-left:10px}
+.rpt-hero{background:linear-gradient(135deg,#0F2A4A,#1D4E89);color:#fff;border-radius:22px;padding:22px 26px 24px;margin:0 0 18px}
+.rpt-hero .rpt-lockup b{color:#fff}.rpt-hero .rpt-lockup span{color:#C8D6EA;border-color:rgba(255,255,255,.3)}
+.rpt-hero h1{font-family:'Fraunces',Georgia,serif;font-weight:500;letter-spacing:-.02em;font-size:clamp(26px,3.4vw,36px);line-height:1.12;margin:26px 0 8px;color:#fff}
+.rpt-hero p{margin:0;color:#DCE6F4;font-size:13px}
+.rpt-kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:8px 0 14px}
+.rpt-kpi{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:14px 16px}
+.rpt-kpi .num{font-family:'Fraunces',Georgia,serif;font-weight:500;font-size:30px;line-height:1.1;color:var(--accent)}
+.rpt-kpi small{display:block;color:var(--muted);font-size:12px;line-height:1.35;margin-top:4px}
 .rpt-foot{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:26px;padding-top:10px;border-top:1px solid var(--line);font-size:12px;color:var(--muted)}
 #reportOutput h2,#reportOutput h3,#reportOutput h4{font-family:'Fraunces',Georgia,serif;font-weight:500;letter-spacing:-.02em}
+#reportOutput .eyebrow{color:var(--gold);font-weight:600;letter-spacing:.16em}
+#reportOutput table{border-collapse:collapse;width:100%}
+#reportOutput th{font-size:11px;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);font-weight:600;text-align:left}
+#reportOutput td,#reportOutput th{border-bottom:1px solid var(--line);padding:6px 8px}
+#reportOutput td.r,#reportOutput th.r{text-align:right}
+@media(max-width:700px){.rpt-kpis{grid-template-columns:repeat(2,1fr)}}
 @page{size:A4;margin:14mm}
 @media print{
   html{-webkit-print-color-adjust:exact;print-color-adjust:exact}
   body{background:#fff}
   #reportOutput{border:0;padding:0;box-shadow:none}
-  #reportOutput h2,#reportOutput h3,#reportOutput h4{break-after:avoid}
-  #reportOutput canvas,#reportOutput table{break-inside:avoid}
+  #reportOutput h2,#reportOutput h3,#reportOutput h4,#reportOutput .eyebrow{break-after:avoid}
+  #reportOutput canvas,#reportOutput table,.rpt-kpi,.rpt-hero{break-inside:avoid}
 }
