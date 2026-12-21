@@ -26,10 +26,13 @@
     pngnws31d: 'https://www.pngmet.gov.pg/nwp/thirty-one-days-forecasts/',
     earthmap: 'https://png.earthmap.org'
   };
-  var PALETTE = { Response: '#a50026', AA: '#fdae61', Readiness: '#abd9e9', Monitoring: '#cbd5e1', NoData: '#e2e8f0' };
+  // ADAPt Brand Standard v1.0: reserved phase colours (also used by the .pill classes)
+  var PALETTE = { Response: '#9C1C33', AA: '#F0A04B', Readiness: '#A8CBE0', Monitoring: '#7E8DA3', NoData: '#E4E0D6' };
+  var BRAND = { accent: '#1D4E89', accent2: '#2F6DB5', gold: '#B7862C', neutral: '#D6D1C5' };
+  var CREDIT = 'FAO Papua New Guinea, with the PNG National Weather Service';
   var MONTHS = ['', 'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
   var chartInstances = {};
-  var HR = '<hr style="border:none;border-top:1px solid #e2e8f0;margin:18px 0">';
+  var HR = '<hr style="border:none;border-top:1px solid #E4E0D6;margin:18px 0">';
 
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   function f2(n) { return n == null || isNaN(n) ? '--' : Number(n).toFixed(2); }
@@ -94,12 +97,18 @@
   function fname(x) { x = String(x).replace(/ Province$/, ''); return FALIAS[x] || x; }
   function fnorm(x) { return String(x || '').toLowerCase().replace(/\b(district|province)\b/g, '').replace(/[^a-z]/g, ''); }
   function fx(r) { return r == null ? 'new' : Number(r).toFixed(1) + '×'; }
+  function lockup() {
+    return '<div class="rpt-lockup"><img src="https://flagcdn.com/w80/pg.png" alt="Papua New Guinea flag" width="30" height="20"><b>ADAPt</b><span>Agricultural Drought Action Platform</span></div>';
+  }
   function buildHeader(data) {
     var ex = data.example, f = data.fire;
-    return '<span class="eyebrow">ADAPt briefing</span><h2>Drought and fire in Papua New Guinea: ' + esc(ex.reporting_month_label || '') + '</h2>' +
+    return '<div class="rpt-head">' + lockup() + '</div><span class="eyebrow">ADAPt briefing</span><h2>Drought and fire in Papua New Guinea: ' + esc(ex.reporting_month_label || '') + '</h2>' +
       '<p class="small">Drought: CDI ' + esc(ex.reporting_month_label || '--') + ' report (' + esc(ex.observation_month_label || '--') + ' observations; forecast window ' + esc(ex.forecast_window_label || '--') + ')' +
       (f ? ' · Fire: PNG Fire Watch, ' + esc(f.season.label) + ' (updated ' + esc(f.season.updated) + ')' : '') +
       ' · Generated ' + esc(new Date().toISOString().slice(0, 16).replace('T', ' ')) + ' UTC from ' + esc(BASE_URL) + '</p>';
+  }
+  function buildFooter() {
+    return '<div class="rpt-foot"><span>' + CREDIT + '</span><span>ADAPt briefing · png-elnino.org</span></div>';
   }
   function buildSummary(data, rows) {
     var nat = rows.reduce(function (a, r) { return a + r.cdi; }, 0) / rows.length;
@@ -225,7 +234,7 @@
   function buildReportHtml(data) {
     var rows = provinces(data);
     return '<div id="reportBody">' + buildHeader(data) + buildSummary(data, rows) + HR + '<span class="eyebrow">Part 1</span><h3 style="margin-top:4px">Drought (CDI)</h3>' + buildProvinces(data, rows) + HR + buildSubnational(data) + HR +
-      buildPeople(data) + HR + buildDrivers(data, rows) + buildTrend(data) + HR + buildFire(data) + HR + buildGuidance() + HR + buildLinks() + HR + buildCaveats() + '</div>';
+      buildPeople(data) + HR + buildDrivers(data, rows) + buildTrend(data) + HR + buildFire(data) + HR + buildGuidance() + HR + buildLinks() + HR + buildCaveats() + buildFooter() + '</div>';
   }
 
   function destroyChart(id) { if (chartInstances[id]) { chartInstances[id].destroy(); delete chartInstances[id]; } }
@@ -235,11 +244,11 @@
     var c1 = document.getElementById('reportCdiChart');
     if (c1) chartInstances.reportCdiChart = new Chart(c1, { type: 'bar', data: { labels: rows.map(function (r) { return r.name; }), datasets: [{ label: 'CDI', data: rows.map(function (r) { return r.cdi; }), backgroundColor: rows.map(function (r) { return PALETTE[phase(r.cdi).cls]; }) }] }, options: { indexAxis: 'y', maintainAspectRatio: false, animation: false, plugins: { legend: { display: false } }, scales: { x: { min: 0, max: 1 }, y: { ticks: { autoSkip: false } } } } });
     var c2 = document.getElementById('reportCdiTrendChart');
-    if (c2) chartInstances.reportCdiTrendChart = new Chart(c2, { type: 'line', data: { labels: JSON.parse(c2.getAttribute('data-labels')), datasets: [{ label: 'National average CDI', data: JSON.parse(c2.getAttribute('data-values')), borderColor: '#b30000', backgroundColor: 'rgba(179,0,0,.08)', fill: true, pointRadius: 0, tension: .2 }] }, options: { maintainAspectRatio: false, animation: false, plugins: { legend: { display: false } }, scales: { y: { min: 0, max: 1 }, x: { ticks: { maxTicksLimit: 10 } } } } });
+    if (c2) chartInstances.reportCdiTrendChart = new Chart(c2, { type: 'line', data: { labels: JSON.parse(c2.getAttribute('data-labels')), datasets: [{ label: 'National average CDI', data: JSON.parse(c2.getAttribute('data-values')), borderColor: BRAND.accent, backgroundColor: 'rgba(29,78,137,.10)', fill: true, pointRadius: 0, tension: .2 }] }, options: { maintainAspectRatio: false, animation: false, plugins: { legend: { display: false } }, scales: { y: { min: 0, max: 1 }, x: { ticks: { maxTicksLimit: 10 } } } } });
     var c4 = document.getElementById('reportFireYears');
-    if (c4) { var cur = c4.getAttribute('data-current'), yl = JSON.parse(c4.getAttribute('data-labels')); chartInstances.reportFireYears = new Chart(c4, { type: 'bar', data: { labels: yl, datasets: [{ data: JSON.parse(c4.getAttribute('data-values')), backgroundColor: yl.map(function (y) { return y === cur ? '#E8590C' : y === '2015' ? '#B45309' : '#CBD5E1'; }), borderRadius: 4 }] }, options: { maintainAspectRatio: false, animation: false, plugins: { legend: { display: false } } } }); }
+    if (c4) { var cur = c4.getAttribute('data-current'), yl = JSON.parse(c4.getAttribute('data-labels')); chartInstances.reportFireYears = new Chart(c4, { type: 'bar', data: { labels: yl, datasets: [{ data: JSON.parse(c4.getAttribute('data-values')), backgroundColor: yl.map(function (y) { return y === cur ? BRAND.accent : y === '2015' ? BRAND.gold : BRAND.neutral; }), borderRadius: 4 }] }, options: { maintainAspectRatio: false, animation: false, plugins: { legend: { display: false } } } }); }
     var c5 = document.getElementById('reportFireMonths');
-    if (c5) chartInstances.reportFireMonths = new Chart(c5, { type: 'bar', data: { labels: JSON.parse(c5.getAttribute('data-labels')), datasets: [{ data: JSON.parse(c5.getAttribute('data-values')), backgroundColor: '#E8590C', borderRadius: 4 }] }, options: { maintainAspectRatio: false, animation: false, plugins: { legend: { display: false } } } });
+    if (c5) chartInstances.reportFireMonths = new Chart(c5, { type: 'bar', data: { labels: JSON.parse(c5.getAttribute('data-labels')), datasets: [{ data: JSON.parse(c5.getAttribute('data-values')), backgroundColor: BRAND.accent2, borderRadius: 4 }] }, options: { maintainAspectRatio: false, animation: false, plugins: { legend: { display: false } } } });
     var c3 = document.getElementById('reportPopPhaseChart');
     if (c3) chartInstances.reportPopPhaseChart = new Chart(c3, { type: 'bar', data: { labels: ['Response', 'Anticipatory Action', 'Readiness', 'Monitoring', 'No data'], datasets: [{ data: JSON.parse(c3.getAttribute('data-values')), backgroundColor: [PALETTE.Response, PALETTE.AA, PALETTE.Readiness, PALETTE.Monitoring, PALETTE.NoData] }] }, options: { maintainAspectRatio: false, animation: false, plugins: { legend: { display: false } } } });
   }
@@ -270,23 +279,31 @@
       el.replaceWith(span);
     });
 
-    var css = 'body{font-family:Inter,Arial,sans-serif;background:#F3F8FC;color:#102A43;margin:0;padding:24px}' +
-      '.card{background:#fff;border:1px solid rgba(102,153,194,.18);border-radius:20px;padding:20px;box-shadow:0 8px 24px rgba(16,24,40,.08);max-width:1100px;margin:0 auto}' +
-      'h2,h3,h4{margin-top:22px}h2{margin-top:0}' +
-      'table{border-collapse:collapse;width:100%;margin:10px 0}' +
-      'th,td{border:1px solid #e2e8f0;padding:6px 8px;text-align:left;font-size:13px}th{background:#f8fafc}' +
-      '.pill{display:inline-block;border-radius:999px;padding:5px 9px;font-size:12px;font-weight:800}' +
-      '.NoData{background:#e2e8f0;color:#334155}' +
-      '.Response{background:#a50026;color:#fff}.AA{background:#fdae61;color:#7c2d12}.Readiness{background:#abd9e9;color:#0c4a6e}.Monitoring{background:#e2e8f0;color:#334155}' +
-      '.eyebrow{font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#4F82B3}' +
-      '.note{background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:10px 12px;font-size:13px}' +
-      '.small{font-size:12px;color:#64748b}' +
+    // ADAPt Brand Standard v1.0 (light theme, A4 print)
+    var css = '@page{size:A4;margin:14mm}' +
+      'html{-webkit-print-color-adjust:exact;print-color-adjust:exact}' +
+      'body{font-family:Inter,system-ui,sans-serif;font-feature-settings:"cv11","ss01","tnum";background:#F4F2ED;color:#14181E;margin:0;padding:24px;line-height:1.55;font-size:15px}' +
+      '.card{background:#fff;border:1px solid #E4E0D6;border-radius:22px;padding:26px;max-width:1100px;margin:0 auto}' +
+      'h2,h3,h4{font-family:Fraunces,Georgia,serif;font-weight:500;letter-spacing:-.02em;margin:22px 0 8px}h2{margin-top:6px;font-size:30px;line-height:1.15}h3{font-size:21px}h4{font-size:17px}' +
+      'table{border-collapse:collapse;width:100%;margin:10px 0}tr{break-inside:avoid}' +
+      'th,td{border-bottom:1px solid #E4E0D6;padding:6px 8px;text-align:left;font-size:13px}th{font-size:11px;text-transform:uppercase;letter-spacing:.1em;color:#6B717B;font-weight:600}' +
+      '.pill{display:inline-block;border-radius:999px;padding:3px 10px;font-size:12px;font-weight:600;white-space:nowrap}' +
+      '.NoData{background:#E4E0D6;color:#39404A}' +
+      '.Response{background:#9C1C33;color:#fff}.AA{background:#F0A04B;color:#3B1D02}.Readiness{background:#A8CBE0;color:#0B3550}.Monitoring{background:#E3E1DA;color:#3A3F47}' +
+      '.eyebrow{font-size:11px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:#B7862C}' +
+      '.note{background:#F4F2ED;border:1px solid #E4E0D6;border-radius:12px;padding:10px 12px;font-size:13px}' +
+      '.small{font-size:12px;color:#6B717B}' +
       '.metric{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:10px 0}' +
       '.embed-actions{display:flex;flex-wrap:wrap;gap:8px}' +
-      'a.btn{display:inline-block;border:1px solid #cbd5e1;border-radius:999px;padding:8px 12px;text-decoration:none;color:#102A43;font-weight:700;font-size:13px}';
+      'a{color:#1D4E89}a.btn{display:inline-block;border:1px solid #E4E0D6;border-radius:999px;padding:8px 12px;text-decoration:none;color:#14181E;font-weight:600;font-size:13px}' +
+      '.rpt-head{margin-bottom:14px}.rpt-lockup{display:flex;align-items:center;gap:10px;white-space:nowrap}' +
+      '.rpt-lockup img{width:30px;height:20px;border-radius:3px;box-shadow:0 0 0 1px rgba(0,0,0,.12)}' +
+      '.rpt-lockup b{font-family:Fraunces,Georgia,serif;font-weight:600;font-size:22px;letter-spacing:-.015em}' +
+      '.rpt-lockup span{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.14em;color:#6B717B;border-left:1px solid #E4E0D6;padding-left:10px}' +
+      '.rpt-foot{display:flex;justify-content:space-between;gap:12px;margin-top:26px;padding-top:10px;border-top:1px solid #E4E0D6;font-size:12px;color:#6B717B}';
 
     var html = '<!doctype html><html><head><meta charset="utf-8"><title>ADAPt report, ' + new Date().toISOString().slice(0, 10) +
-      '</title><style>' + css + '</style></head><body>' + clone.innerHTML + '</body></html>';
+      '</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:wght@400;500;600&family=Inter:wght@400;500;600&display=swap"><style>' + css + '</style></head><body>' + clone.innerHTML + '</body></html>';
     var blob = new Blob([html], { type: 'text/html' });
     var url = URL.createObjectURL(blob);
     var a = document.createElement('a');
